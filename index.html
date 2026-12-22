@@ -40,12 +40,11 @@
 
   <header class="hero" id="top">
     <div class="hero-inner" id="hero-inner">
-      <p class="eyebrow">HCGA</p>
-      <h1 class="hero-title">Human Capital &amp; General Affairs</h1>
+      <h1 class="hero-title hero-intro">Human Capital &amp; General Affairs</h1>
       <p class="hero-tagline" id="hero-tagline" aria-label="Semua aplikasi HCGA, satu pintu masuk. Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.">
         <span id="typewriter-text"></span><span class="type-cursor" id="type-cursor" aria-hidden="true">|</span>
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions hero-intro-actions">
         <a class="btn-primary" href="#units">Jelajahi Aplikasi</a>
         <a class="scroll-hint" href="#units" aria-label="Gulir ke daftar unit kerja">↓</a>
       </div>
@@ -142,7 +141,8 @@
         }
       };
 
-      setTimeout(typeNext, 450);
+      // Mulai mengetik setelah background & judul tampil
+      setTimeout(typeNext, 1650);
     })();
   </script>
 </body>
