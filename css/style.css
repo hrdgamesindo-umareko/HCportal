@@ -58,13 +58,13 @@ body {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.30;
+  opacity: 0.72;
   z-index: -2;
 }
 .bg-tint {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.78), rgba(246, 239, 230, 0.25) 60%);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.50), rgba(246, 239, 230, 0.22) 72%);
   z-index: -1;
   pointer-events: none;
 }
@@ -127,16 +127,20 @@ body {
   transition: transform 0.45s ease-out;
 }
 .eyebrow {
-  display: inline-block;
-  margin: 0 0 0.5rem;
-  padding: 0.35rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  padding: 0.42rem 1.25rem;
+  text-indent: 0.22em; /* Kompensasi letter-spacing agar teks benar-benar di tengah */
   border-radius: 999px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.94);
   font-weight: 800;
   font-size: 0.85rem;
-  letter-spacing: 0.2em;
+  line-height: 1;
+  letter-spacing: 0.22em;
   color: var(--sage-deep);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08), inset 0 -3px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10), inset 0 -3px 0 rgba(0, 0, 0, 0.05);
 }
 .hero-title {
   font-size: clamp(2.1rem, 5.5vw, 4rem);
@@ -153,10 +157,24 @@ body {
 }
 .hero-tagline {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--ink);
   line-height: 1.65;
+  min-height: 3.4em; /* Jaga tinggi tetap stabil saat animasi mengetik berjalan */
   margin: 0 auto 2rem;
-  max-width: 620px;
+  max-width: 760px;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
+}
+.type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  color: var(--sage-deep);
+  animation: blinkCursor 0.75s steps(1) infinite;
+}
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 .hero-actions {
   display: inline-flex;
