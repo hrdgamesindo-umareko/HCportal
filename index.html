@@ -42,9 +42,8 @@
     <div class="hero-inner" id="hero-inner">
       <p class="eyebrow">HCGA</p>
       <h1 class="hero-title">Human Capital &amp; General Affairs</h1>
-      <p class="hero-tagline">
-        Semua aplikasi HCGA, satu pintu masuk.<br>
-        Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.
+      <p class="hero-tagline" id="hero-tagline" aria-label="Semua aplikasi HCGA, satu pintu masuk. Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.">
+        <span id="typewriter-text"></span><span class="type-cursor" id="type-cursor" aria-hidden="true">|</span>
       </p>
       <div class="hero-actions">
         <a class="btn-primary" href="#units">Jelajahi Aplikasi</a>
@@ -106,6 +105,44 @@
       try { saved = localStorage.getItem(KEY) || "forest"; } catch {}
       apply(saved);
       buttons.forEach((btn) => btn.addEventListener("click", () => apply(btn.dataset.setTheme)));
+    })();
+
+    // Efek dramatis mengetik (typewriter) pada tagline hero
+    (function () {
+      const target = document.getElementById("typewriter-text");
+      const cursor = document.getElementById("type-cursor");
+      if (!target) return;
+
+      const lines = [
+        "Semua aplikasi HCGA, satu pintu masuk.",
+        "Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan."
+      ];
+      const fullText = lines.join("\n");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduceMotion) {
+        target.innerHTML = lines.join("<br>");
+        if (cursor) cursor.style.display = "none";
+        return;
+      }
+
+      let i = 0;
+      const typeNext = () => {
+        if (i <= fullText.length) {
+          const current = fullText.slice(0, i).replace(/\n/g, "<br>");
+          target.innerHTML = current;
+          const prevChar = fullText.charAt(i - 1);
+          i++;
+          // Jeda dramatis sedikit lebih lama saat tanda baca / ganti baris
+          let delay = 42;
+          if (prevChar === "." ) delay = 420;
+          else if (prevChar === "\n") delay = 220;
+          else if (prevChar === ",") delay = 180;
+          setTimeout(typeNext, delay);
+        }
+      };
+
+      setTimeout(typeNext, 450);
     })();
   </script>
 </body>
