@@ -52,21 +52,31 @@ body {
   transition: color 0.2s ease;
 }
 
-/* ---------- Background ---------- */
+/* ---------- Background (tampil lebih dahulu saat halaman dibuka) ---------- */
 .bg-layer {
   position: fixed;
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.72;
+  opacity: 0.85;
   z-index: -2;
+  animation: bgReveal 1.2s ease-out both;
+}
+@keyframes bgReveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 0.85; transform: scale(1); }
 }
 .bg-tint {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.50), rgba(246, 239, 230, 0.22) 72%);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.45), rgba(246, 239, 230, 0.18) 72%);
   z-index: -1;
   pointer-events: none;
+  opacity: 0;
+  animation: tintIn 1s ease 0.8s forwards;
+}
+@keyframes tintIn {
+  to { opacity: 1; }
 }
 
 /* ---------- Tombol Pemilih Warna Font (Mood) ---------- */
@@ -126,22 +136,6 @@ body {
   transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0);
   transition: transform 0.45s ease-out;
 }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.75rem;
-  padding: 0.42rem 1.25rem;
-  text-indent: 0.22em; /* Kompensasi letter-spacing agar teks benar-benar di tengah */
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  font-weight: 800;
-  font-size: 0.85rem;
-  line-height: 1;
-  letter-spacing: 0.22em;
-  color: var(--sage-deep);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10), inset 0 -3px 0 rgba(0, 0, 0, 0.05);
-}
 .hero-title {
   font-size: clamp(2.1rem, 5.5vw, 4rem);
   line-height: 1.08;
@@ -149,7 +143,13 @@ body {
   color: var(--ink);
   text-shadow: 0 10px 28px rgba(255, 255, 255, 0.9);
   transform-style: preserve-3d;
-  animation: floaty 6s ease-in-out infinite;
+  animation:
+    heroFadeUp 0.9s ease-out 0.9s both,
+    floaty 6s ease-in-out 1.8s infinite;
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px) translateZ(20px); }
+  to   { opacity: 1; transform: translateY(0) translateZ(40px); }
 }
 @keyframes floaty {
   0%, 100% { transform: translateY(0) translateZ(40px); }
@@ -164,6 +164,11 @@ body {
   margin: 0 auto 2rem;
   max-width: 760px;
   text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
+  animation: fadeInOnly 0.4s ease 1.55s both;
+}
+@keyframes fadeInOnly {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 .type-cursor {
   display: inline-block;
@@ -182,6 +187,13 @@ body {
   justify-content: center;
   gap: 0.9rem;
   flex-wrap: wrap;
+}
+.hero-intro-actions {
+  animation: actionsFadeUp 0.8s ease-out 1.35s both;
+}
+@keyframes actionsFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .btn-primary {
   display: inline-block;
