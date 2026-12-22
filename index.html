@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="forest">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary">
 
   <!-- Ikon tab browser (SVG, tanpa berkas tambahan) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23A9C5B0'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' font-family='Arial' font-weight='700' fill='%232F3B3A'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23A9C5B0'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' font-family='Arial' font-weight='700' fill='%23223330'%3EH%3C/text%3E%3C/svg%3E">
 
   <title>Human Capital &amp; General Affairs</title>
   <link rel="stylesheet" href="css/style.css">
@@ -25,6 +25,19 @@
   <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
   <div class="bg-tint" aria-hidden="true"></div>
 
+  <!-- Pemilih Warna Font (Mood) -->
+  <div class="mood-switcher" role="group" aria-label="Pilih warna font">
+    <button type="button" class="mood-btn active" data-set-theme="forest" title="Deep Forest Slate" aria-pressed="true">
+      <span class="dot" style="background:#3E6B52"></span> Forest
+    </button>
+    <button type="button" class="mood-btn" data-set-theme="ocean" title="Ocean Teal" aria-pressed="false">
+      <span class="dot" style="background:#2C6E63"></span> Ocean
+    </button>
+    <button type="button" class="mood-btn" data-set-theme="warm" title="Warm Charcoal" aria-pressed="false">
+      <span class="dot" style="background:#4A7058"></span> Warm
+    </button>
+  </div>
+
   <header class="hero" id="top">
     <div class="hero-inner" id="hero-inner">
       <p class="eyebrow">HCGA</p>
@@ -33,8 +46,10 @@
         Semua aplikasi HCGA, satu pintu masuk.<br>
         Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.
       </p>
-      <a class="btn-primary" href="#units">Jelajahi Aplikasi</a>
-      <a class="scroll-hint" href="#units" aria-label="Gulir ke daftar unit kerja">↓</a>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#units">Jelajahi Aplikasi</a>
+        <a class="scroll-hint" href="#units" aria-label="Gulir ke daftar unit kerja">↓</a>
+      </div>
     </div>
   </header>
 
@@ -72,5 +87,26 @@
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Logika Pemilih Warna Font (Mood) -->
+  <script>
+    (function () {
+      const KEY = "hcga_font_mood";
+      const buttons = document.querySelectorAll(".mood-btn");
+      const apply = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        buttons.forEach((btn) => {
+          const on = btn.dataset.setTheme === theme;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+        try { localStorage.setItem(KEY, theme); } catch {}
+      };
+      let saved = "forest";
+      try { saved = localStorage.getItem(KEY) || "forest"; } catch {}
+      apply(saved);
+      buttons.forEach((btn) => btn.addEventListener("click", () => apply(btn.dataset.setTheme)));
+    })();
+  </script>
 </body>
 </html>
