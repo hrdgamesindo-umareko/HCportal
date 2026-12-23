@@ -39,15 +39,35 @@
   </div>
 
   <header class="hero" id="top">
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a href="#top" class="is-active">Beranda</a>
+      <a href="#units">Unit Kerja</a>
+      <a href="#stats">Statistik</a>
+    </nav>
+
     <div class="hero-inner" id="hero-inner">
-      <h1 class="hero-title hero-intro">Human Capital &amp; General Affairs</h1>
+      <h1 class="hero-title hero-intro">
+        <span class="line-1">Human Capital</span>
+        <span class="line-2">&amp; General Affairs</span>
+      </h1>
       <p class="hero-tagline" id="hero-tagline" aria-label="Semua aplikasi HCGA, satu pintu masuk. Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.">
-        <span id="typewriter-text"></span><span class="type-cursor" id="type-cursor" aria-hidden="true">|</span>
+        <span class="type-full" aria-hidden="true">Semua aplikasi HCGA, satu pintu masuk.<br>Pilih unit kerja, baca petunjuk singkat, lalu buka aplikasi yang Anda butuhkan.</span>
+        <span class="type-live"><span id="typewriter-text"></span><span class="type-cursor" id="type-cursor" aria-hidden="true">|</span></span>
       </p>
       <div class="hero-actions hero-intro-actions">
         <a class="btn-primary" href="#units">Jelajahi Aplikasi</a>
         <a class="scroll-hint" href="#units" aria-label="Gulir ke daftar unit kerja">↓</a>
       </div>
+    </div>
+
+    <div class="hero-dots">
+      <a class="hero-dot is-active" href="#top" aria-label="Beranda"></a>
+      <a class="hero-dot" href="#units" aria-label="Unit kerja"></a>
+      <a class="hero-dot" href="#stats" aria-label="Statistik"></a>
+    </div>
+    <div class="hero-arrows">
+      <a class="hero-arrow" href="#top" aria-label="Kembali ke atas">←</a>
+      <a class="hero-arrow" href="#units" aria-label="Lanjut ke unit kerja">→</a>
     </div>
   </header>
 
@@ -79,12 +99,19 @@
     <p>Dikelola oleh HCGA &middot; <span id="year"></span></p>
   </footer>
 
+  <!-- Suara alam (angin, air, kicau burung) -->
+  <button type="button" id="ambient-toggle" class="ambient-toggle" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    <span>Suara alam: <span class="ambient-label">Mati</span></span>
+  </button>
+
   <div id="loading" class="loading" aria-live="polite"><div class="spinner"></div></div>
   <div id="notif" class="notif" role="status"></div>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/ambient.js"></script>
 
   <!-- Logika Pemilih Warna Font (Mood) -->
   <script>
