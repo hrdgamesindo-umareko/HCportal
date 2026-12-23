@@ -544,3 +544,154 @@ body {
   .unit-card { transform: none !important; }
   .hero-inner { transform: none !important; }
 }
+
+/* ============================================================
+   TAMBAHAN — hero gaya referensi, font Fraunces, suara alam
+   ============================================================ */
+@font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 500; font-style: italic; font-display: swap; src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2"); }
+
+/* Warna hero mengikuti tema yang dipilih */
+:root { --hero-shade: 24, 44, 34; --hero-accent: #D6F0DC; }
+[data-theme="ocean"] { --hero-shade: 16, 46, 58; --hero-accent: #C4ECF0; }
+[data-theme="warm"]  { --hero-shade: 46, 42, 34; --hero-accent: #F2E6C4; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem clamp(1.25rem, 6vw, 5rem) 4rem;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(var(--hero-shade), 0.85) 0%, rgba(var(--hero-shade), 0.6) 55%, rgba(var(--hero-shade), 0.15) 100%);
+  pointer-events: none;
+}
+.hero-inner { text-align: left; max-width: 760px; }
+.hero-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 7vw, 5.4rem);
+  color: #fff;
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+.hero-title span { display: block; }
+.hero-title .line-2 { font-style: italic; font-weight: 500; color: var(--hero-accent); }
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.hero-tagline { position: relative; color: #fff; margin: 0 0 2rem; max-width: 620px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }
+.type-full { visibility: hidden; display: block; }
+.type-live { position: absolute; inset: 0; }
+.type-cursor { color: var(--hero-accent); }
+
+.site-nav { position: absolute; top: 0; left: 0; padding: 1.6rem clamp(1.25rem, 6vw, 5rem); display: flex; gap: 1.8rem; z-index: 2; }
+.site-nav a { color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.site-nav a:hover, .site-nav a.is-active { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+
+/* Penanda berbentuk berlian di sisi kanan (menuju bagian halaman) */
+.hero-dots {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  align-items: center;
+  z-index: 2;
+}
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff;
+  transform: rotate(45deg);
+  transition: background 0.2s ease;
+}
+.hero-dot.is-active,
+.hero-dot:hover { background: #fff; }
+
+/* Tombol panah kotak di kanan bawah */
+.hero-arrows {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: 2rem;
+  display: flex;
+  gap: 0.6rem;
+  z-index: 2;
+}
+.hero-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition: background 0.2s ease;
+}
+.hero-arrow:hover { background: rgba(255, 255, 255, 0.4); }
+.btn-primary {
+  display: inline-block;
+  padding: 0.95rem 2.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  color: var(--ink);
+  background: linear-gradient(180deg, #DDF0E3, var(--sage));
+  box-shadow: 0 10px 0 #8FAE98, 0 22px 34px rgba(60, 80, 75, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover { transform: translateY(-3px); }
+.btn-primary:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 #8FAE98, 0 8px 16px rgba(60, 80, 75, 0.2);
+}
+
+/* ---------- Suara alam (tombol ambient) ---------- */
+.ambient-toggle {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #D5E6D8, 0 14px 24px rgba(60, 80, 75, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+.ambient-toggle svg { width: 20px; height: 20px; color: var(--sage-deep); flex: none; }
+.ambient-toggle:hover { transform: translateY(-2px); }
+.ambient-toggle:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #D5E6D8, 0 6px 12px rgba(60, 80, 75, 0.2);
+}
+.ambient-toggle:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.ambient-toggle.on { background: linear-gradient(180deg, #DDF0E3, var(--sage)); }
+.ambient-toggle.on svg { animation: ambient-pulse 2.4s ease-in-out infinite; }
+@keyframes ambient-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@media (max-width: 600px) {
+  .site-nav, .hero-dots { display: none; }
+  .hero { padding-top: 6rem; }
+}
